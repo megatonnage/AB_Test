@@ -1,7 +1,7 @@
 import streamlit as st
 import numpy as np
 import pandas as pd
-from statsmodels.stats.proportion import proportions_ztest
+from ab_test_utils import perform_ab_test
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -30,10 +30,8 @@ data = pd.concat([data_A, data_B]).reset_index(drop=True)
 st.write('### Summary of Conversions')
 st.dataframe(data)
 
-# Perform the Z-test (switch order of inputs to make Group B compared as larger)
-conversions = [conversions_B, conversions_A]
-nobs = [n_B, n_A]
-z_stat, p_value = proportions_ztest(conversions, nobs, alternative='larger')
+# Perform the Z-test using the utility function
+z_stat, p_value = perform_ab_test(conversions_A, conversions_B, n_A, n_B)
 
 # Display z-statistic and p-value
 st.write(f"Z-statistic: {z_stat:.4f}")
